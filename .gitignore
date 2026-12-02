@@ -1,0 +1,10 @@
+/target
+Cargo.lock
+.DS_Store
+
+# Datasets astronómicos locales (no subir FITS pesados al repo)
+*.fits
+*.fit
+*.fts
+*.fits.gz
+data/

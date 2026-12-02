@@ -1,0 +1,8 @@
+[package]
+name = "aphelion-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+aphelion-core = { path = "../aphelion-core" }
