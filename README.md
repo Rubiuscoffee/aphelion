@@ -1,15 +1,17 @@
 # Aphelion
 
-> **WIP / Experimental** — Proyecto open source en desarrollo temprano.
+**English** | [Español](./README.es.md)
 
-Software moderno y rápido en **Rust** para astrometría, detección de asteroides y fotometría astronómica, diseñado con un motor desacoplado de la interfaz gráfica (**GPUI**).
+> **WIP / Experimental** — Early-stage open-source project.
 
-## Arquitectura (Cargo Workspace)
+Modern, high-performance **Rust** software for astrometry, asteroid detection, and astronomical photometry, designed with a UI-agnostic scientific engine and a native **GPUI** frontend.
 
-- `crates/aphelion-core`: Motor científico sin dependencias de UI (lectura FITS, *stretch* dinámico, WCS/astrometría, detección de movimiento, reportes MPC/ADES).
-- `crates/aphelion-cli`: Interfaz de línea de comandos para pruebas, automatización y benchmarks.
-- `crates/aphelion-ui`: Interfaz gráfica nativa en GPUI (consume `aphelion-core`).
+## Architecture (Cargo Workspace)
 
-## Hoja de ruta
+- `crates/aphelion-core`: UI-agnostic scientific engine (FITS loading, dynamic stretch, WCS/astrometry, moving-object detection, MPC/ADES export).
+- `crates/aphelion-cli`: Command-line interface for testing, automation, and benchmarks.
+- `crates/aphelion-ui`: Native GPUI desktop interface (consumes `aphelion-core`).
 
-Consulta [ROADMAP.md](./ROADMAP.md) para ver el plan por fases (Flujo A → Flujo B).
+## Roadmap
+
+See [ROADMAP.md](./ROADMAP.md) ([Español](./ROADMAP.es.md)) for the phased plan (Workflow A → Workflow B).

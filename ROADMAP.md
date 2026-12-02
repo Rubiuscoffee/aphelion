@@ -1,38 +1,40 @@
 # Roadmap — Aphelion
 
-**Fase actual:** Fase 1 (Datos FITS)
+**English** | [Español](./ROADMAP.es.md)
 
-## Flujo A — Detección de asteroides y astrometría (v1)
+**Current phase:** Phase 1 (FITS Data)
 
-Objetivo: completar de principio a fin el flujo de campañas de detección de asteroides (estilo Astrometrica / IASC) sobre lotes FITS reales, sin crashes de memoria y con precisión validada.
+## Workflow A — Asteroid Detection & Astrometry (v1)
 
-### Fase 1 — Datos FITS (`aphelion-core` + `aphelion-cli`)
-- Elegir e integrar un crate FITS en Rust (`fits-well` o `fitsio-pure`).
-- Leer un archivo FITS real e imprimir cabeceras clave (`NAXIS1`, `NAXIS2`, `BITPIX`, `DATE-OBS`, `EXPTIME`).
-- Calcular estadísticas básicas de píxeles (`min`, `max`, mediana, MAD / desviación robusta).
+Goal: deliver an end-to-end asteroid detection workflow (Astrometrica / IASC style) on real FITS sets, with zero memory crashes and validated astrometric accuracy.
 
-### Fase 2 — Estiramiento dinámico y primer visor (`aphelion-core` + `aphelion-ui`)
-- Implementar *stretch* (`u16`/`f32` → `RGBA8`, escala lineal + *asinh*/STF) en `aphelion-core`.
-- **Spike GPUI (5 días):** abrir 1 FITS real en `aphelion-ui` con slider de contraste/brillo en tiempo real.
-- Validar rendimiento en macOS/Windows/Linux.
+### Phase 1 — FITS Data (`aphelion-core` + `aphelion-cli`)
+- Select and integrate a Rust FITS crate (`fits-well` or `fitsio-pure`).
+- Read a real FITS file and print key headers (`NAXIS1`, `NAXIS2`, `BITPIX`, `DATE-OBS`, `EXPTIME`).
+- Compute basic pixel statistics (`min`, `max`, median, MAD / robust deviation).
 
-### Fase 3 — Visor multi-frame y *blinking* (`aphelion-ui`)
-- Cargar lotes de 4+ imágenes FITS en memoria sin fugas ni OOM.
-- Implementar zoom, pan y *blinking* fluido a velocidad configurable.
-- Alinear frames para inspección visual limpia.
+### Phase 2 — Dynamic Stretch & First Viewer (`aphelion-core` + `aphelion-ui`)
+- Implement dynamic stretch (`u16`/`f32` → `RGBA8`, linear + `asinh`/STF) in `aphelion-core`.
+- **5-day GPUI spike:** open 1 real FITS image in `aphelion-ui` with real-time contrast/brightness sliders.
+- Validate responsiveness across macOS, Windows, and Linux.
 
-### Fase 4 — Astrometría y coordenadas WCS (`aphelion-core`)
-- Integrar *plate solving* delegando a ASTAP (backend intercambiable).
-- Convertir coordenadas de píxel `(x, y)` a coordenadas celestes `(RA, Dec)` usando WCS.
-- Validar precisión astrométrica contra un reporte conocido de Astrometrica.
+### Phase 3 — Multi-Frame Viewer & Blinking (`aphelion-ui`)
+- Load 4+ FITS frames into memory without leaks or OOM errors.
+- Implement smooth zoom, pan, and configurable-speed blinking.
+- Align frames for clean visual inspection.
 
-### Fase 5 — Detección de movimiento y reporte MPC/ADES (`aphelion-core` + `aphelion-ui`)
-- Detectar fuentes estelares y candidatos en movimiento lineal entre frames.
-- Permitir verificación visual (*blinking* sobre cada candidato) para filtrar falsos positivos.
-- Exportar reporte válido en formato **MPC / ADES**.
+### Phase 4 — Astrometry & WCS Coordinates (`aphelion-core`)
+- Integrate plate solving via ASTAP (swappable backend).
+- Convert pixel coordinates `(x, y)` to celestial coordinates `(RA, Dec)` using WCS.
+- Validate astrometric residuals against a known Astrometrica report.
+
+### Phase 5 — Moving-Object Detection & MPC/ADES Export (`aphelion-core` + `aphelion-ui`)
+- Detect stellar sources and linear-motion candidates across frames.
+- Provide visual verification (blinking per candidate) to filter false positives.
+- Export valid **MPC / ADES** reports.
 
 ---
 
-## Futuro — Flujo B (v2+)
-- Fotometría diferencial automatizada multinoche y curvas de luz (formato **ALCDEF**).
-- *Synthetic tracking* acelerado en GPU (`wgpu`).
+## Future — Workflow B (v2+)
+- Automated multi-night differential photometry and asteroid lightcurves (**ALCDEF**).
+- GPU-accelerated synthetic tracking (`wgpu`).

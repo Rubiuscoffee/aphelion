@@ -2,7 +2,7 @@
 Cargo.lock
 .DS_Store
 
-# Datasets astronómicos locales (no subir FITS pesados al repo)
+# Local astronomical datasets (do not commit heavy FITS files)
 *.fits
 *.fit
 *.fts
